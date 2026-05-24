@@ -15,6 +15,7 @@ class CordMailBot {
     this.client = null;
     this.commands = new Collection();
     this.config = this.loadConfig();
+    this.setupLogging();
   }
 
   loadConfig() {
@@ -33,6 +34,13 @@ class CordMailBot {
     };
   }
 
+  setupLogging() {
+    // Ensure logs directory exists
+    if (!fs.existsSync('logs')) {
+      fs.mkdirSync('logs', { recursive: true });
+    }
+  }
+
   async initialize() {
     try {
       // Create Discord client with required intents
@@ -46,10 +54,10 @@ class CordMailBot {
       // Connect to Discord
       await this.client.login(this.config.token);
       
-      console.log('Discord bot initialized successfully');
+      this.log('INFO', 'Discord bot initialized successfully');
       return true;
     } catch (error) {
-      console.error('Failed to initialize Discord bot:', error);
+      this.log('ERROR', 'Failed to initialize Discord bot:', error);
       return false;
     }
   }
@@ -57,17 +65,22 @@ class CordMailBot {
   setupEventHandlers() {
     // Handle client ready event
     this.client.on('ready', () => {
-      console.log(`Logged in as ${this.client.user.tag}!`);
+      this.log('INFO', `Logged in as ${this.client.user.tag}!`);
     });
 
     // Handle errors
     this.client.on('error', (error) => {
-      console.error('Discord client error:', error);
+      this.log('ERROR', 'Discord client error:', error);
     });
 
     // Handle disconnect
     this.client.on('disconnect', () => {
-      console.log('Discord client disconnected');
+      this.log('WARN', 'Discord client disconnected');
+    });
+
+    // Handle connection close
+    this.client.on('close', (event) => {
+      this.log('WARN', 'Discord client connection closed:', event);
     });
   }
 
@@ -76,6 +89,24 @@ class CordMailBot {
     if (!this.client) return 'Not initialized';
     if (this.client.ready) return 'Ready';
     return 'Connecting';
+  }
+
+  // Method to log messages
+  log(level, ...message) {
+    const timestamp = new Date().toISOString();
+    const logMessage = `[${timestamp}] ${level}: ${message.join(' ')}`;
+    
+    // Log to console
+    console.log(logMessage);
+    
+    // Log to file if configured
+    if (this.config.logging.file) {
+      try {
+        fs.appendFileSync(this.config.logging.file, logMessage + '\n');
+      } catch (error) {
+        console.error('Failed to write to log file:', error);
+      }
+    }
   }
 }
 
