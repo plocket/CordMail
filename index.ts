@@ -2,8 +2,8 @@
  * CordMail - Bridge between Discord and email threads
  */
 
-const CordMailBot = require('./src/bot');
-const dotenv = require('dotenv');
+import CordMailBot from './src/bot';
+import dotenv from 'dotenv';
 
 // Load environment variables
 dotenv.config();

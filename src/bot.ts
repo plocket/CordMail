@@ -2,15 +2,19 @@
  * Discord bot initialization and core functionality
  */
 
-const { Client, GatewayIntentBits, Collection } = require('discord.js');
-const dotenv = require('dotenv');
-const fs = require('fs');
-const path = require('path');
+import { Client, GatewayIntentBits, Collection, ClientEvents } from 'discord.js';
+import dotenv from 'dotenv';
+import fs from 'fs';
+import path from 'path';
 
 // Load environment variables
 dotenv.config();
 
 class CordMailBot {
+  client: Client | null;
+  commands: Collection<string, unknown>;
+  config: any;
+
   constructor() {
     this.client = null;
     this.commands = new Collection();
@@ -64,22 +68,22 @@ class CordMailBot {
 
   setupEventHandlers() {
     // Handle client ready event
-    this.client.on('ready', () => {
-      this.log('INFO', `Logged in as ${this.client.user.tag}!`);
+    this.client?.on('ready', () => {
+      this.log('INFO', `Logged in as ${this.client?.user?.tag}!`);
     });
 
     // Handle errors
-    this.client.on('error', (error) => {
+    this.client?.on('error', (error) => {
       this.log('ERROR', 'Discord client error:', error);
     });
 
     // Handle disconnect
-    this.client.on('disconnect', () => {
+    this.client?.on('disconnect', () => {
       this.log('WARN', 'Discord client disconnected');
     });
 
     // Handle connection close
-    this.client.on('close', (event) => {
+    this.client?.on('close', (event) => {
       this.log('WARN', 'Discord client connection closed:', event);
     });
   }
@@ -87,12 +91,13 @@ class CordMailBot {
   // Method to get bot status
   getStatus() {
     if (!this.client) return 'Not initialized';
-    if (this.client.ready) return 'Ready';
+    // @ts-ignore
+    if (this.client?.readyAt) return 'Ready';
     return 'Connecting';
   }
 
   // Method to log messages
-  log(level, ...message) {
+  log(level: string, ...message: any[]) {
     const timestamp = new Date().toISOString();
     const logMessage = `[${timestamp}] ${level}: ${message.join(' ')}`;
     
@@ -110,4 +115,4 @@ class CordMailBot {
   }
 }
 
-module.exports = CordMailBot;
+export default CordMailBot;

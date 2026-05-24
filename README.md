@@ -36,12 +36,17 @@ DISCORD_TOKEN=your_discord_bot_token_here
 
 ## Usage
 
-1. Start the bot:
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Start the bot:
 ```bash
 npm start
 ```
 
-2. In a Discord channel, send a message with the pattern:
+3. In a Discord channel, send a message with the pattern:
 ```
 +email@example.com
 ```
@@ -56,8 +61,8 @@ This project uses:
 
 ## Project Structure
 
-- `index.js` - Main entry point
-- `src/bot.js` - Discord bot implementation
+- `index.ts` - Main entry point
+- `src/bot.ts` - Discord bot implementation
 - `src/config/config.js` - Configuration management
 
 ## Contributing

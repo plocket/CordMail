@@ -2,8 +2,9 @@ const { expect } = require('chai');
 const fs = require('fs');
 const { GatewayIntentBits } = require('discord.js');
 
-// Import the module to test
-const CordMailBot = require('../src/bot');
+// Import the module to test - use the built version
+const botModule = require('../dist/bot');
+const CordMailBot = botModule.default || botModule;
 
 describe('CordMailBot', function() {
   let bot;
