@@ -1,19 +1,26 @@
-const Mocha = require('mocha');
-const fs = require('fs');
-const path = require('path');
+/**
+ * Test runner for CordMail
+ * This file is used to run tests with TypeScript support
+ */
 
-// Create a new Mocha instance
-const mocha = new Mocha();
+const { execSync } = require('child_process');
 
-// Add each .test.js file to the test suite
-const testFiles = fs.readdirSync('./test').filter(file => file.endsWith('.test.js'));
-
-testFiles.forEach(file => {
-  mocha.addFile(path.join('./test', file));
-});
+// Compile TypeScript files for testing
+try {
+  console.log('Compiling TypeScript files...');
+  execSync('tsc -p tsconfig.test.json', { stdio: 'inherit' });
+  console.log('Compilation successful!');
+} catch (error) {
+  console.error('Compilation failed:', error);
+  process.exit(1);
+}
 
 // Run the tests
-mocha.run(function(failures) {
-  console.log(`${failures} test(s) failed.`);
-  process.exit(failures > 0 ? 1 : 0);
-});
+try {
+  console.log('Running tests...');
+  execSync('npx mocha dist/test/bot.test.js', { stdio: 'inherit' });
+  console.log('Tests completed successfully!');
+} catch (error) {
+  console.error('Tests failed:', error);
+  process.exit(1);
+}

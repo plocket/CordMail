@@ -2,10 +2,12 @@
   "name": "cordmail",
   "version": "0.1.0",
   "description": "A bridge between Discord and email threads",
-  "main": "index.js",
+  "main": "dist/index.ts",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "build": "tsc",
+    "start": "node dist/index.ts",
+    "dev": "nodemon dist/index.ts",
+    "dev:watch": "tsc -w"
   },
   "keywords": [
     "bridge",
@@ -25,6 +27,8 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
+    "@types/chai": "^5.0.0",
+    "@types/mocha": "^10.0.0",
     "chai": "^6.2.2",
     "mocha": "^11.7.5",
     "nodemon": "^2.0.0",

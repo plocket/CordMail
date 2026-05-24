@@ -56,9 +56,9 @@ This project uses:
 
 ## Project Structure
 
-- `index.js` - Main entry point
-- `src/bot.js` - Discord bot implementation
-- `src/config/config.js` - Configuration management
+- `index.ts` - Main entry point
+- `src/bot.ts` - Discord bot implementation
+- `src/config/config.ts` - Configuration management
 
 ## Contributing
 
