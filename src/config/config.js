@@ -1,26 +1,12 @@
 /**
- * Configuration management for Threadhead Bridge Bot
+ * Configuration management for CordMail
  */
 
 // Default configuration structure
 const defaultConfig = {
   bot: {
-    name: "Threadhead Bridge Bot",
-    version: "1.0.0"
-  },
-  platforms: {
-    discord: {
-      enabled: false,
-      token: null
-    },
-    telegram: {
-      enabled: false,
-      token: null
-    },
-    slack: {
-      enabled: false,
-      token: null
-    }
+    name: "CordMail",
+    version: "0.1.0"
   },
   logging: {
     level: "info",

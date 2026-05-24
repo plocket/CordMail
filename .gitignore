@@ -1,35 +1,5 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
+# JS and Node Distribution / packaging
 
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# PyInstaller
-#  Note: if you have installation directories that use the same names for
-#  both your app and your executable, you may need to comment out the
-#  line below.
-*.manifest
-*.spec
 
 # Environments
 .env
