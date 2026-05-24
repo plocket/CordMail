@@ -1,6 +1,6 @@
 # CordMail
 
-A bridge between Discord and email threads.
+A bridge between Discord and email threads. Currently in development. When complete, it will meet the expectations below.
 
 ## Overview
 
