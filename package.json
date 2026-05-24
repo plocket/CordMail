@@ -7,7 +7,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "nodemon dist/index.js",
-    "test": "mocha test/**/*.js"
+    "test": "npm run build && mocha test/**/*.js"
   },
   "keywords": [
     "bridge",
