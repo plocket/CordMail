@@ -1,0 +1,26 @@
+{
+  "name": "threadhead-bridge-bot",
+  "version": "1.0.0",
+  "description": "A bridge bot that connects different messaging platforms to enable seamless communication between threads",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "bridge",
+    "messaging",
+    "bot",
+    "thread",
+    "communication"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.0.0",
+    "telegraf": "^4.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.0"
+  }
+}
