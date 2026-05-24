@@ -1,5 +1,8 @@
 # JS and Node Distribution / packaging
-
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
 
 # Environments
 .env
