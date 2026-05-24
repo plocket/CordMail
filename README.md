@@ -1,44 +1,69 @@
 # CordMail
 
-A bot that connects Discord and email to enable seamless communication between threads.
+A bridge between Discord and email threads.
 
 ## Overview
 
-This project serves as a two-way bridge between individual Discord thread posts and email chain messages, allowing users to have unified conversations across the two channels.
+CordMail is a Discord bot that allows users to send emails directly from Discord by using the `+<email-address>` command pattern. The bot can:
+
+- Listen for Discord messages containing email addresses (`+<email-address>`)
+- Process commands and trigger email sending functionality
+- Handle basic command processing and error management
 
 ## Features
 
-TBD. Discussion needed.
+- Initialize with required permissions and configuration
+- Listen for Discord messages containing email addresses (`+<email-address>`)
+- Process commands and trigger email sending functionality
+- Handle basic command processing and error management
 
-## Getting Started
+## Installation
 
-### Prerequisites
-
-- Node.js (v24 or higher)
-- npm or yarn
-
-### Installation
-
+1. Clone the repository:
 ```bash
-# Clone the repository
-git clone https://github.com/plocket/cordmail.git
+git clone <repository-url>
+```
 
-# Install dependencies
+2. Install dependencies:
+```bash
 npm install
 ```
 
-### Configuration
+3. Create a `.env` file with your Discord bot token:
+```bash
+DISCORD_TOKEN=your_discord_bot_token_here
+```
 
-TBD. Discussion needed.
+## Usage
+
+1. Start the bot:
+```bash
+npm start
+```
+
+2. In a Discord channel, send a message with the pattern:
+```
++email@example.com
+```
+
+## Development
+
+This project uses:
+- Node.js
+- discord.js library
+- dotenv for environment configuration
+- TypeScript (with type definitions)
 
 ## Project Structure
 
-TBD. Discussion needed.
+- `index.js` - Main entry point
+- `src/bot.js` - Discord bot implementation
+- `src/config/config.js` - Configuration management
 
 ## Contributing
 
-Contributions are welcome! Please read our contribution guidelines for more information.
+Please read the [CONTRIBUTING.md](CONTRIBUTING.md) file for details on our code of conduct and the process for submitting pull requests.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
