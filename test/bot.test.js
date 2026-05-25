@@ -2,7 +2,7 @@ const { expect } = require('chai');
 const fs = require('fs');
 const { GatewayIntentBits } = require('discord.js');
 
-// Import the module to test - use the built version
+// Import the module to test - use the built version since that's what gets executed
 const botModule = require('../dist/bot');
 const CordMailBot = botModule.default || botModule;
 
@@ -54,5 +54,15 @@ describe('CordMailBot', function() {
     // Test that log method exists
     expect(bot).to.have.property('log');
     expect(bot.log).to.be.a('function');
+  });
+
+  it('should use the correct Discord token from environment', function() {
+    // Verify that the token is loaded from environment variables
+    const token = process.env.DISCORD_TOKEN;
+    expect(token).to.exist;
+    expect(token).to.not.be.empty;
+    
+    // The bot should have the same token
+    expect(bot.config.token).to.equal(token);
   });
 });
