@@ -7,10 +7,14 @@ Set up the event handling system using this queue of tasks using the stages desc
 ## TODO
 
 1. Create event handler structure to process Discord messages
-2. Implement message creation event listener
-3. Configure message update and delete event handlers
-4. Set up ready event for bot initialization confirmation
-5. Create error event handler for Discord API errors
+2. Write pseudo-code for the message creation event listener
+3. Write tests for the message creation event listener
+4. Write code for the message creation event listener including logs and error handling
+5. Write pseudo-code for the message update and delete event handlers
+6. Write tests for the message update and delete event handlers
+7. Write code for the message update and delete event handlers including logs and error handling
+8. Follow the same procedures to set up ready event for bot initialization confirmation
+9. Follow the same procedures to create error event handler for Discord API errors
 
 ## Pseudo code
 None
@@ -27,6 +31,6 @@ None
 ## After full substep completion
 Once all tasks are done in this substep
 
-1. Create a file with the name of the format `PHASE<phase number>_STEP<step number>_SUBSTEP<substep number>_TASKS_<UTC timestamp>.md`.
+1. Create a file with the name of the format `PHASE<phase number>_STEP<step number>_SUBSTEP<substep number>_TASKS_<UTC timestamp>.md` in the `/docs` dir.
 1. Copy the contents of this file into that file.
 1. Archive that file and commit.
