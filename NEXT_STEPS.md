@@ -4,29 +4,14 @@ This document provides detailed substeps for implementing the Discord bot founda
 
 Set up the event handling system using this queue of tasks using the stages described in ./WORKFLOW.md.
 
-## TODO
+## Tasks/improvements
+Update the stage of development of each task as you make progress.
 
-1. Create event handler structure to process Discord messages
-2. Write pseudo-code for the message creation event listener
-3. Write tests for the message creation event listener
-4. Write code for the message creation event listener including logs and error handling
-5. Write pseudo-code for the message update and delete event handlers
-6. Write tests for the message update and delete event handlers
-7. Write code for the message update and delete event handlers including logs and error handling
-8. Follow the same procedures to set up ready event for bot initialization confirmation
-9. Follow the same procedures to create error event handler for Discord API errors
-
-## Pseudo code
-None
-
-## Write tests
-None
-
-## Code & Test
-None
-
-## DONE
-None
+1. Create event handler structure to process Discord messages including logs and error handling
+2. Implement the message creation event listener including logs and error handling
+3. Implement the message update and delete event handlers including logs and error handling
+4. Set up ready event for bot initialization confirmation including logs and error handling
+5. Create error event handler for Discord API errors
 
 ## After full substep completion
 Once all tasks are done in this substep
