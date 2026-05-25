@@ -2,10 +2,9 @@
  * Discord bot initialization and core functionality
  */
 
-import { Client, GatewayIntentBits, Collection, ClientEvents } from 'discord.js';
+import { Client, GatewayIntentBits, Collection } from 'discord.js';
 import dotenv from 'dotenv';
-import fs from 'fs';
-import path from 'path';
+import { EventHandlers } from './eventHandlers';
 
 // Load environment variables
 dotenv.config();
@@ -14,12 +13,13 @@ class CordMailBot {
   client: Client | null;
   commands: Collection<string, unknown>;
   config: any;
+  eventHandlers: EventHandlers | null;
 
   constructor() {
     this.client = null;
     this.commands = new Collection();
     this.config = this.loadConfig();
-    this.setupLogging();
+    this.eventHandlers = null;
   }
 
   loadConfig() {
@@ -38,13 +38,6 @@ class CordMailBot {
     };
   }
 
-  setupLogging() {
-    // Ensure logs directory exists
-    if (!fs.existsSync('logs')) {
-      fs.mkdirSync('logs', { recursive: true });
-    }
-  }
-
   async initialize() {
     try {
       // Create Discord client with required intents
@@ -53,39 +46,18 @@ class CordMailBot {
       });
 
       // Set up event handlers
-      this.setupEventHandlers();
+      this.eventHandlers = new EventHandlers(this.client, this.config.logging.file);
+      this.eventHandlers.setupEventHandlers();
 
       // Connect to Discord
       await this.client.login(this.config.token);
       
-      this.log('INFO', 'Discord bot initialized successfully');
+      console.log('INFO', 'Discord bot initialized successfully');
       return true;
     } catch (error) {
-      this.log('ERROR', 'Failed to initialize Discord bot:', error);
+      console.error('ERROR', 'Failed to initialize Discord bot:', error);
       return false;
     }
-  }
-
-  setupEventHandlers() {
-    // Handle client ready event
-    this.client?.on('ready', () => {
-      this.log('INFO', `Logged in as ${this.client?.user?.tag}!`);
-    });
-
-    // Handle errors
-    this.client?.on('error', (error) => {
-      this.log('ERROR', 'Discord client error:', error);
-    });
-
-    // Handle disconnect
-    this.client?.on('disconnect', () => {
-      this.log('WARN', 'Discord client disconnected');
-    });
-
-    // Handle connection close
-    this.client?.on('close', (event) => {
-      this.log('WARN', 'Discord client connection closed:', event);
-    });
   }
 
   // Method to get bot status
@@ -94,24 +66,6 @@ class CordMailBot {
     // @ts-ignore
     if (this.client?.readyAt) return 'Ready';
     return 'Connecting';
-  }
-
-  // Method to log messages
-  log(level: string, ...message: any[]) {
-    const timestamp = new Date().toISOString();
-    const logMessage = `[${timestamp}] ${level}: ${message.join(' ')}`;
-    
-    // Log to console
-    console.log(logMessage);
-    
-    // Log to file if configured
-    if (this.config.logging.file) {
-      try {
-        fs.appendFileSync(this.config.logging.file, logMessage + '\n');
-      } catch (error) {
-        console.error('Failed to write to log file:', error);
-      }
-    }
   }
 }
 

@@ -58,7 +58,7 @@ This document is a high-level overview. For a development workflow, check ./WORK
 - Library – `discord.js` (JavaScript).
 - Intents – `GUILD_MESSAGES`, `MESSAGE_CONTENT`, `MESSAGE_ATTACHMENTS`.
 - Permissions – Read & send messages, read attachments.
-- Server – Single Discord server (server ID placeholder).
+- Server – Single Discord server.
 
 ---
 
@@ -145,4 +145,4 @@ This document is a high-level overview. For a development workflow, check ./WORK
 
 ---
 
-Next Steps – Prepare appropirate files with placeholder values.
+Next steps - Check NEXT_STEPS.md.

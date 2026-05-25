@@ -80,7 +80,8 @@ Address edge cases.
 - Create workflow file (e.g., `.github/workflows/discord-trigger.yml`)
 - Configure manual trigger for Discord thread search
 - Define environment variables for GitHub workflow
-- Implement webhook endpoint placeholder (TBD)
+- Add instructions on how to get webhook endpoint
+0 Implement webhook endpoint
 - Create workflow matrix for different Discord server configurations
 
 ### 6. Write Basic Command Handling
