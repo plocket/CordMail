@@ -1,31 +1,106 @@
-# CordMail Project Plan
+# Cordmail Bot Project Plan
 
-## Overview
-CordMail is a bot that connects Discord and email to enable seamless communication between threads. This document outlines the requirements, technical approach, and implementation plan.
+Purpose – Bridge Discord threads and email threads in two‑way, plain‑text only.  
+Scope – One‑time hand‑off of requirements and next‑step items.
 
-## Features
-- Two-way bridge between Discord threads and email chains
-- Unified conversation experience across platforms
-- Message synchronization between Discord and email
+This document is a high-level overview. For a development workflow, check ./WORKFLOW.md. For your next tasks, check ./NEXT_STEPS.md.
 
-## Requirements
+---
 
-### Functional Requirements
-1. **Discord to Email Bridge**
-   - Convert Discord thread posts to email messages
-   - Maintain message context and formatting
-   - Handle attachments from Discord
+## 1. Trigger & Thread Definition
 
-2. **Email to Discord Bridge**
-   - Convert email messages to Discord thread posts
-   - Preserve message threading and context
-   - Handle email attachments
+- Trigger – Any Discord message that contains `+<email‑address(s)>`.
+- Thread mapping – A Discord thread ↔ one email thread.
+- Subject – `"<channel‑name> | <thread‑name> | <UTC‑timestamp>"`.
+- Initial digest – If the trigger occurs mid‑thread, include a digest of prior messages (author + timestamp).
 
-3. **User Management**
-   - Associate Discord users with email addresses
-   - Manage user preferences and settings
+---
 
-### Non-Functional Requirements
+## 2. Message Extraction & Attachment Handling
+
+|Item|Requirement|
+|---|---|
+|Email body|Plain‑text of Discord message.|
+|Images|Inline in email.|
+|Attachments|Allowed extensions: `png, jpg, jpeg, pdf, txt, docx, csv, xls`.|
+||If a file is not allowed, append: “This message excluded some attachments…”.|
+||If total size > 2 MB, send body only, append: “This message excluded all attachments…”.|
+|Metadata|Author name, timestamp, direct Discord link (`https://discord.com/channels/...`).|
+
+---
+
+## 3. Recipients & Mailing List
+
+- Primary recipients – Emails added via `+<address>` in any Discord message.
+- Email sender – `integrations@hampshirenext.org`.
+- CC/BCC – Handled by recipient’s email client.
+
+---
+
+## 4. Email Formatting
+
+- Format – Plain‑text only.
+- Subject – `"<channel‑name> | <thread‑name> | <UTC‑timestamp>"`.
+- Links – Direct link to the originating Discord message; optional app‑open link (TBD).
+
+---
+
+## 5. Email Sending Service
+
+- Transport – SMTP (placeholders for credentials).
+- Provider – MXRoute (assumed).
+- Inbound webhook – Placeholder (TBD).
+
+---
+
+## 6. Discord Bot Setup
+
+- Library – `discord.js` (JavaScript).
+- Intents – `GUILD_MESSAGES`, `MESSAGE_CONTENT`, `MESSAGE_ATTACHMENTS`.
+- Permissions – Read & send messages, read attachments.
+- Server – Single Discord server (server ID placeholder).
+
+---
+
+## 7. Deployment & Runtime
+
+- Runtime – Node.js (latest LTS).
+- Initial target – Local machine; future Docker / serverless (Fly.io) as needed.
+- CI/CD – None yet (TBD).
+
+---
+
+## 8. Persistence & Logging
+
+- State persistence – None; rely on email thread content.
+- Logging – Console + log files.
+- Error notifications – Email `admin@hampshirenext.org` on failures.
+
+---
+
+## 9. Security & Privacy
+
+- Consent – Discord message informing users that their post will be emailed.
+- Data handling – No personal data storage beyond email thread; only admins & participants see emails.
+- GDPR – TBD.
+
+---
+
+## 10. Error Handling & Reliability
+
+- Delivery failure – Retry once, log, notify admin.
+- Manual retry – Command or GitHub action (TBD).
+
+---
+
+## 11. Scaling & Performance
+
+- Current scope – Single server, limited threads.
+- Future scaling – Architecture should allow expansion; performance metrics TBD.
+
+---
+
+## 12. Non-Functional Requirements
 1. **Reliability**
    - Handle network failures gracefully
    - Maintain message order and integrity
@@ -38,82 +113,9 @@ CordMail is a bot that connects Discord and email to enable seamless communicati
    - Secure storage of authentication credentials
    - Protect user privacy and data
 
-## Technical Architecture
+---
 
-### Components
-1. **Discord Bot**
-   - Listens for Discord thread events
-   - Processes messages and attachments
-
-2. **Email Handler**
-   - Manages email connections (IMAP/SMTP)
-   - Processes incoming and outgoing emails
-
-3. **Message Router**
-   - Translates between Discord and email formats
-   - Maintains conversation state
-
-4. **Database Layer**
-   - Stores user mappings and conversation metadata
-   - Maintains message history
-
-### Technology Stack
-- Node.js (v24+)
-- Discord.js library
-- Nodemailer for email handling
-- SQLite or MongoDB for persistence
-
-## Implementation Plan
-
-### Phase 1: Core Infrastructure
-- Set up project structure and dependencies
-- Implement basic Discord bot functionality
-- Configure email handling capabilities
-
-### Phase 2: Message Translation
-- Develop format conversion between Discord and email
-- Implement message attachment handling
-- Create conversation threading logic
-
-### Phase 3: User Management
-- Build user authentication and mapping system
-- Implement configuration options
-- Add privacy controls
-
-### Phase 4: Testing and Deployment
-- Create comprehensive test suite
-- Implement monitoring and logging
-- Deploy to production environment
-
-## Development Environment Setup
-
-### Prerequisites
-- Node.js (v24 or higher)
-- npm or yarn
-- Discord bot token
-- Email credentials with IMAP/SMTP access
-
-### Installation Steps
-1. Clone repository
-2. Install dependencies: `npm install`
-3. Configure environment variables
-4. Start bot: `npm start`
-
-## Deployment Considerations
-
-### Hosting Options
-- Cloud services (AWS, Google Cloud, Azure)
-- Dedicated servers
-- Containerized deployment
-
-### Monitoring
-- Application logging
-- Performance metrics
-- Error tracking
-
-## Risk Assessment
-
-### Technical Risks
+## 13. Technical Risks
 1. **Email API Limitations**
    - Rate limits from email providers
    - Connection stability issues
@@ -127,11 +129,20 @@ CordMail is a bot that connects Discord and email to enable seamless communicati
    - Secure storage of email and Discord tokens
    - Protection against unauthorized access
 
-2. **Data Privacy**
-   - Compliance with data protection regulations
-   - User consent for message processing
+---
 
-## Success Metrics
-- Message synchronization accuracy (99%+)
-- System uptime (99.9%+)
-- User satisfaction scores
+## 14. Outstanding Items (TBD)
+
+|Category|Detail|
+|---|---|
+|Email provider specifics|TBD|
+|SMTP credentials & storage|TBD|
+|Inbound webhook configuration|TBD|
+|App‑open Discord link|TBD|
+|Deployment pipeline (CI/CD)|TBD|
+|GDPR compliance|TBD|
+|Performance benchmarks|TBD|
+
+---
+
+Next Steps – Prepare appropirate files with placeholder values.
