@@ -122,9 +122,4 @@ export class EventHandlers {
     // This is where the actual CordMail logic would go for deletions
     this.logger.debug(`Processing deleted message from ${message.author?.tag}`);
   }
-
-  // Method to log messages
-  log(level: string, ...message: any[]) {
-    this.logger.log(level, ...message);
-  }
 }
