@@ -40,6 +40,20 @@ class CordMailBot {
 
   async initialize() {
     try {
+      // Check if token is provided
+      if (!this.config.token || this.config.token === '') {
+        console.error('ERROR', 'No Discord token provided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
+        return false;
+      }
+      
+      // Validate the token format (basic check)
+      const tokenParts = this.config.token.split('.');
+      if (tokenParts.length !== 3) {
+        console.error('ERROR', 'Invalid Discord token format. The token should have three parts separated by dots.');
+        console.error('Current token length (check requirements):', this.config.token.length);
+        return false;
+      }
+      
       // Create Discord client with required intents
       this.client = new Client({
         intents: this.config.intents,
@@ -55,7 +69,15 @@ class CordMailBot {
       console.log('INFO', 'Discord bot initialized successfully');
       return true;
     } catch (error) {
-      console.error('ERROR', 'Failed to initialize Discord bot:', error);
+      // Enhanced error reporting for Discord API errors
+      if (error && typeof error === 'object' && error !== null && 'code' in error) {
+        console.error('ERROR', `Discord API Error ${ error.code }:`, error);
+        if (error.code === 403) {
+          console.error('ERROR', `Some possible reasons for this error: The DISCORD_TOKEN in the .env file token is invalid or the token has been revoked, your network policy blocks access to discord.com or discordapp.com, or you haven't yet created a bot application at https://discord.com/developers/applications.`);
+        }
+      } else {
+        console.error('ERROR', 'Failed to initialize Discord bot:', error);
+      }
       return false;
     }
   }
