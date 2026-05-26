@@ -3,7 +3,6 @@
  */
 
 import { Client } from 'discord.js';
-import fs from 'fs';
 import { Logger } from './logger';
 
 export class EventHandlers {
@@ -16,23 +15,23 @@ export class EventHandlers {
   }
 
   setupEventHandlers() {
-    // Handle message creation
-    this.client.on('messageCreate', async (message) => {
-      await this.handleMessageCreate(message);
+    // Handle post creation
+    this.client.on('postCreate', async (post) => {
+      await this.handlePostCreate(post);
     });
 
-    // Handle message update
-    this.client.on('messageUpdate', async (oldMessage, newMessage) => {
-      await this.handleMessageUpdate(oldMessage, newMessage);
+    // Handle post update
+    this.client.on('postUpdate', async (oldPost, newPost) => {
+      await this.handlePostUpdate(oldPost, newPost);
     });
 
-    // Handle message deletion
-    this.client.on('messageDelete', async (message) => {
-      await this.handleMessageDelete(message);
+    // Handle post deletion
+    this.client.on('postDelete', async (post) => {
+      await this.handlePostDelete(post);
     });
 
     // Handle client ready event
-    this.client.on('ready', () => {
+    this.client.on('clientReady', () => {
       this.logger.info(`Logged in as ${this.client.user?.tag}!`);
     });
 
@@ -52,74 +51,83 @@ export class EventHandlers {
     });
   }
 
-  // Handle message creation with logging and error handling
-  async handleMessageCreate(message: any) {
+  // Handle post creation with logging and error handling
+  async handlePostCreate(post: any) {
     try {
-      // Skip bot messages
-      if (message.author?.bot) {
+      // Skip bot posts
+      if (post.author?.bot) {
         return;
       }
 
-      this.logger.info(`Message created in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}: "${message.content}"`);
+      this.logger.info(`Post created in ${post.channel?.name || 'Unknown Channel'}`);
       
-      // Process the message (this would be where we implement the email thread logic)
-      await this.processMessage(message);
+      // Check if post contains email trigger pattern
+      const emailTriggerRegex = /\+\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g;
+      const matches = post.content.match(emailTriggerRegex);
+      
+      if (matches && matches.length > 0) {
+        this.logger.info(`Email trigger detected in post`);
+        this.logger.info(`Triggered emails: ${matches.join(', ')}`);
+      }
+      
+      // Process the post (this would be where we implement the email thread logic)
+      await this.processPost(post);
     } catch (error) {
-      this.logger.error('Error handling message creation:', error);
+      this.logger.error('Error handling post creation:', error);
       // Handle the error appropriately - perhaps notify admin or retry logic
     }
   }
 
-  // Handle message updates with logging and error handling
-  async handleMessageUpdate(oldMessage: any, newMessage: any) {
+  // Handle post updates with logging and error handling
+  async handlePostUpdate(oldPost: any, newPost: any) {
     try {
-      // Skip bot messages
-      if (newMessage.author?.bot) {
+      // Skip bot posts
+      if (newPost.author?.bot) {
         return;
       }
 
-      this.logger.info(`Message updated in ${newMessage.channel?.name || 'Unknown Channel'} by ${newMessage.author?.tag}`);
+      this.logger.info(`Post updated`);
       
-      // Process the updated message (this would be where we implement the email thread logic)
-      await this.processUpdatedMessage(oldMessage, newMessage);
+      // Process the updated post (this would be where we implement the email thread logic)
+      await this.processUpdatedPost(oldPost, newPost);
     } catch (error) {
-      this.logger.error('Error handling message update:', error);
+      this.logger.error('Error handling post update:', error);
     }
   }
 
-  // Handle message deletions with logging and error handling
-  async handleMessageDelete(message: any) {
+  // Handle post deletions with logging and error handling
+  async handlePostDelete(post: any) {
     try {
-      // Skip bot messages
-      if (message.author?.bot) {
+      // Skip bot posts
+      if (post.author?.bot) {
         return;
       }
 
-      this.logger.info(`Message deleted in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}`);
+      this.logger.info(`Post deleted`);
       
-      // Process the deleted message (this would be where we implement the email thread logic)
-      await this.processDeletedMessage(message);
+      // Process the deleted post (this would be where we implement the email thread logic)
+      await this.processDeletedPost(post);
     } catch (error) {
-      this.logger.error('Error handling message deletion:', error);
+      this.logger.error('Error handling post deletion:', error);
     }
   }
 
-  // Method to process new messages (placeholder for actual logic)
-  async processMessage(message: any) {
+  // Method to process new posts (placeholder for actual logic)
+  async processPost(post: any) {
     // This is where the actual CordMail logic would go
-    // For now, just log that we received a message to process
-    this.logger.debug(`Processing new message from ${message.author?.tag}`);
+    // For now, just log that we received a post to process
+    this.logger.debug(`Processing new post`);
   }
 
-  // Method to process updated messages (placeholder for actual logic)
-  async processUpdatedMessage(oldMessage: any, newMessage: any) {
+  // Method to process updated posts (placeholder for actual logic)
+  async processUpdatedPost(oldPost: any, newPost: any) {
     // This is where the actual CordMail logic would go for updates
-    this.logger.debug(`Processing updated message from ${newMessage.author?.tag}`);
+    this.logger.debug(`Processing updated post`);
   }
 
-  // Method to process deleted messages (placeholder for actual logic)
-  async processDeletedMessage(message: any) {
+  // Method to process deleted posts (placeholder for actual logic)
+  async processDeletedPost(post: any) {
     // This is where the actual CordMail logic would go for deletions
-    this.logger.debug(`Processing deleted message from ${message.author?.tag}`);
+    this.logger.debug(`Processing deleted post (no action)`);
   }
 }

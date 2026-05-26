@@ -8,6 +8,9 @@ import path from 'path';
 export class Logger {
   private logFile: string;
 
+  /*
+   * TODO: Discuss whether to make avoid overwriting old log if file already exists?
+   */
   constructor(logFile: string = 'logs/bot.log') {
     this.logFile = logFile;
     
@@ -22,6 +25,11 @@ export class Logger {
    * Log a message with timestamp
    */
   log(level: string, ...message: any[]) {
+    if (!['INFO', 'DEBUG', 'WARN', 'ERROR'].includes(level)) {
+      message.unshift( level );
+      level = 'LOG';
+    }
+
     const timestamp = new Date().toISOString();
     const logMessage = `[${timestamp}] ${level}: ${message.join(' ')}`;
     

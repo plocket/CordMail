@@ -9,10 +9,11 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 async function main() {
+  // TODO: Add logger
   console.log('Starting CordMail bot...');
-  
   const bot = new CordMailBot();
   const initialized = await bot.initialize();
+  bot.getStatus();
   
   if (!initialized) {
     console.error('Failed to initialize bot. Exiting.');

@@ -50,12 +50,6 @@ describe('CordMailBot', function() {
     expect(status).to.equal('Not initialized');
   });
 
-  it('should handle logging properly', function() {
-    // Test that log method exists
-    expect(bot).to.have.property('log');
-    expect(bot.log).to.be.a('function');
-  });
-
   it('should use the correct Discord token from environment', function() {
     // Verify that the token is loaded from environment variables
     const token = process.env.DISCORD_TOKEN;

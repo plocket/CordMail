@@ -43,9 +43,10 @@ class CordMailBot {
 
   async initialize() {
     try {
+      // TODO: Refactor token validation to be with the token creation
       // Check if token is provided
       if (!this.config.token || this.config.token === '') {
-        this.logger.error('No Discord token provided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
+        this.logger.error('No Discord token prdovided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
         return false;
       }
       
@@ -62,6 +63,11 @@ class CordMailBot {
         intents: this.config.intents,
       });
 
+      // TODO: Use our logger (Can't use our logger. `this.log` is undefined. Some kind of sanitization?)
+      this.client.on('debug', console.debug);
+      this.client.on('warn', console.warn);
+      this.client.on('error', console.error);
+
       // Set up event handlers
       this.eventHandlers = new EventHandlers(this.client, this.config.logging.file);
       this.eventHandlers.setupEventHandlers();
@@ -69,7 +75,6 @@ class CordMailBot {
       // Connect to Discord
       await this.client.login(this.config.token);
       
-      this.logger.info('Discord bot initialized successfully');
       return true;
     } catch (error) {
       // Enhanced error reporting for Discord API errors
@@ -79,7 +84,7 @@ class CordMailBot {
           this.logger.error(`Some possible reasons for this error: The DISCORD_TOKEN in the .env file token is invalid or the token has been revoked, your network policy blocks access to discord.com or discordapp.com, or you haven't yet created a bot application at https://discord.com/developers/applications.`);
         }
       } else {
-        this.logger.error('Failed to initialize Discord bot:', error);
+        this.logger.error('Failed to initialize Discord bot:', error, console.trace());
       }
       return false;
     }
@@ -87,9 +92,16 @@ class CordMailBot {
 
   // Method to get bot status
   getStatus() {
-    if (!this.client) return 'Not initialized';
+    if (!this.client) {
+      this.logger.warn('Not initialized');
+      return 'Not initialized';
+    }
     // @ts-ignore
-    if (this.client?.readyAt) return 'Ready';
+    if (this.client?.readyAt) {
+      this.logger.info('Ready');
+      return 'Ready';
+    }
+    this.logger.warn('Connecting');
     return 'Connecting';
   }
 }
