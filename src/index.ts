@@ -9,18 +9,18 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 async function main() {
-  // TODO: Add logger
-  console.log('Starting CordMail bot...');
   const bot = new CordMailBot();
+  
+  // Initialize and use the logger
+  bot.logger.info('Starting CordMail bot...');
   const initialized = await bot.initialize();
-  bot.getStatus();
   
   if (!initialized) {
-    console.error('Failed to initialize bot. Exiting.');
+    bot.logger.error('Failed to initialize bot. Exiting.');
     process.exit(1);
   }
   
-  console.log('CordMail bot is running!');
+  bot.logger.info('CordMail bot is running!');
 }
 
 // Handle unhandled promise rejections
