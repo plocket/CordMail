@@ -4,19 +4,15 @@
 
 import { Client } from 'discord.js';
 import fs from 'fs';
+import { Logger } from './logger';
 
 export class EventHandlers {
   private client: Client;
-  private logFile: string;
+  private logger: Logger;
 
   constructor(client: Client, logFile: string = 'logs/bot.log') {
     this.client = client;
-    this.logFile = logFile;
-    
-    // Ensure logs directory exists
-    if (!fs.existsSync('logs')) {
-      fs.mkdirSync('logs', { recursive: true });
-    }
+    this.logger = new Logger(logFile);
   }
 
   setupEventHandlers() {
@@ -37,22 +33,22 @@ export class EventHandlers {
 
     // Handle client ready event
     this.client.on('ready', () => {
-      this.log('INFO', `Logged in as ${this.client.user?.tag}!`);
+      this.logger.info(`Logged in as ${this.client.user?.tag}!`);
     });
 
     // Handle errors
     this.client.on('error', (error) => {
-      this.log('ERROR', 'Discord client error:', error);
+      this.logger.error('Discord client error:', error);
     });
 
     // Handle disconnect
     this.client.on('disconnect', () => {
-      this.log('WARN', 'Discord client disconnected');
+      this.logger.warn('Discord client disconnected');
     });
 
     // Handle connection close
     this.client.on('close', (event) => {
-      this.log('WARN', 'Discord client connection closed:', event);
+      this.logger.warn('Discord client connection closed:', event);
     });
   }
 
@@ -64,12 +60,12 @@ export class EventHandlers {
         return;
       }
 
-      this.log('INFO', `Message created in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}: "${message.content}"`);
+      this.logger.info(`Message created in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}: "${message.content}"`);
       
       // Process the message (this would be where we implement the email thread logic)
       await this.processMessage(message);
     } catch (error) {
-      this.log('ERROR', 'Error handling message creation:', error);
+      this.logger.error('Error handling message creation:', error);
       // Handle the error appropriately - perhaps notify admin or retry logic
     }
   }
@@ -82,12 +78,12 @@ export class EventHandlers {
         return;
       }
 
-      this.log('INFO', `Message updated in ${newMessage.channel?.name || 'Unknown Channel'} by ${newMessage.author?.tag}`);
+      this.logger.info(`Message updated in ${newMessage.channel?.name || 'Unknown Channel'} by ${newMessage.author?.tag}`);
       
       // Process the updated message (this would be where we implement the email thread logic)
       await this.processUpdatedMessage(oldMessage, newMessage);
     } catch (error) {
-      this.log('ERROR', 'Error handling message update:', error);
+      this.logger.error('Error handling message update:', error);
     }
   }
 
@@ -99,12 +95,12 @@ export class EventHandlers {
         return;
       }
 
-      this.log('INFO', `Message deleted in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}`);
+      this.logger.info(`Message deleted in ${message.channel?.name || 'Unknown Channel'} by ${message.author?.tag}`);
       
       // Process the deleted message (this would be where we implement the email thread logic)
       await this.processDeletedMessage(message);
     } catch (error) {
-      this.log('ERROR', 'Error handling message deletion:', error);
+      this.logger.error('Error handling message deletion:', error);
     }
   }
 
@@ -112,34 +108,23 @@ export class EventHandlers {
   async processMessage(message: any) {
     // This is where the actual CordMail logic would go
     // For now, just log that we received a message to process
-    this.log('DEBUG', `Processing new message from ${message.author?.tag}`);
+    this.logger.debug(`Processing new message from ${message.author?.tag}`);
   }
 
   // Method to process updated messages (placeholder for actual logic)
   async processUpdatedMessage(oldMessage: any, newMessage: any) {
     // This is where the actual CordMail logic would go for updates
-    this.log('DEBUG', `Processing updated message from ${newMessage.author?.tag}`);
+    this.logger.debug(`Processing updated message from ${newMessage.author?.tag}`);
   }
 
   // Method to process deleted messages (placeholder for actual logic)
   async processDeletedMessage(message: any) {
     // This is where the actual CordMail logic would go for deletions
-    this.log('DEBUG', `Processing deleted message from ${message.author?.tag}`);
+    this.logger.debug(`Processing deleted message from ${message.author?.tag}`);
   }
 
   // Method to log messages
   log(level: string, ...message: any[]) {
-    const timestamp = new Date().toISOString();
-    const logMessage = `[${timestamp}] ${level}: ${message.join(' ')}`;
-    
-    // Log to console
-    console.log(logMessage);
-    
-    // Log to file if configured
-    try {
-      fs.appendFileSync(this.logFile, logMessage + '\n');
-    } catch (error) {
-      console.error('Failed to write to log file:', error);
-    }
+    this.logger.log(level, ...message);
   }
 }
