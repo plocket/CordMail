@@ -29,6 +29,9 @@ Thumbs.db
 # Build code
 dist/*
 
+# LLMs
+.pi
+
 # Temporary files
 tmp/
 temp/
