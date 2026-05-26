@@ -26,6 +26,9 @@ Thumbs.db
 # Logs
 *.log
 
+# Build code
+dist/*
+
 # Temporary files
 tmp/
 temp/
