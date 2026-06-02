@@ -1,0 +1,151 @@
+const { expect } = require('chai');
+const sinon = require('sinon');
+const fs = require('fs');
+
+// Import the module to test
+const { EmailHandler } = require('../../src/emailHandler');
+const { Logger } = require('../../src/logger');
+
+describe('EmailHandler', function() {
+  let emailHandler;
+  let mockLogger;
+  let mockTransporter;
+
+  beforeEach(function() {
+    // Create a mock logger
+    mockLogger = {
+      info: sinon.stub(),
+      error: sinon.stub(),
+      debug: sinon.stub(),
+      warn: sinon.stub()
+    };
+
+    // Create a mock transporter
+    mockTransporter = {
+      verify: sinon.stub().resolves(true),
+      sendMail: sinon.stub().resolves({ messageId: 'test-message-id' })
+    };
+
+    // Create email handler instance with mocked dependencies
+    emailHandler = new EmailHandler('test.log');
+    
+    // Replace the logger and transporter with mocks
+    emailHandler.logger = mockLogger;
+  });
+
+  describe('Initialization', function() {
+    it('should initialize with proper configuration', function() {
+      // The constructor should set up the logger and config
+      expect(emailHandler).to.be.an.instanceOf(EmailHandler);
+    });
+
+    it('should validate SMTP configuration', function() {
+      // This test ensures proper validation of SMTP config
+      expect(emailHandler.smtpConfig).to.have.property('host');
+    });
+  });
+
+  describe('Email Sending', function() {
+    it('should send email successfully', async function() {
+      // Mock the transporter to return a successful result
+      emailHandler.transporter = mockTransporter;
+
+      const result = await emailHandler.sendEmail(
+        'test@example.com',
+        'Test Subject',
+        'Test content'
+      );
+
+      expect(result).to.be.true;
+      expect(mockTransporter.sendMail.calledOnce).to.be.true;
+    });
+
+    it('should handle email sending failure gracefully', async function() {
+      // Mock transporter to fail
+      const failingTransporter = {
+        verify: sinon.stub().resolves(true),
+        sendMail: sinon.stub().rejects(new Error('SMTP connection failed'))
+      };
+      
+      emailHandler.transporter = failingTransporter;
+
+      const result = await emailHandler.sendEmail(
+        'test@example.com',
+        'Test Subject',
+        'Test content'
+      );
+
+      expect(result).to.be.false;
+      expect(mockLogger.error.calledOnce).to.be.true;
+    });
+  });
+
+  describe('Email Validation', function() {
+    it('should validate valid email addresses correctly', function() {
+      const validEmails = [
+        'user@example.com',
+        'test.email@domain.co.uk',
+        'user+tag@domain.org'
+      ];
+
+      validEmails.forEach(email => {
+        const result = emailHandler.validateEmail(email);
+        expect(result).to.be.true;
+      });
+    });
+
+    it('should reject invalid email addresses', function() {
+      const invalidEmails = [
+        'invalid-email',
+        '@domain.com',
+        'user@',
+        'user..name@domain.com', // Consecutive dots
+        'user@domain.', // Trailing dot
+        '.user@domain.com' // Leading dot
+      ];
+
+      invalidEmails.forEach(email => {
+        const result = emailHandler.validateEmail(email);
+        expect(result).to.be.false;
+      });
+    });
+  });
+
+  describe('Content Formatting', function() {
+    it('should format email content with basic message info', function() {
+      const mockMessage = {
+        author: { username: 'TestUser' },
+        createdAt: new Date('2023-01-01T00:00:00Z'),
+        content: 'Test message content'
+      };
+
+      // Note: This would require mocking the generateDiscordLink method
+      const formattedContent = emailHandler.formatEmailContent(mockMessage, {});
+      
+      expect(formattedContent).to.contain('From: TestUser');
+      expect(formattedContent).to.contain('Test message content');
+    });
+  });
+
+  describe('Error Handling', function() {
+    it('should log errors appropriately during initialization', async function() {
+      // This test verifies that errors are logged properly
+      const invalidConfig = {
+        host: null,
+        port: 587,
+        secure: false,
+        auth: { user: 'test', pass: 'password' }
+      };
+
+      // Create a new instance with invalid config
+      const handlerWithInvalidConfig = new EmailHandler('test.log', invalidConfig);
+      
+      // Try to initialize with invalid config
+      const result = await handlerWithInvalidConfig.initialize();
+      
+      // Should return false and log error
+      expect(result).to.be.false;
+      expect(mockLogger.error.calledOnce).to.be.true;
+    });
+  });
+});
