@@ -26,17 +26,6 @@ describe('EmailHandler', function() {
     expect(emailHandler).to.have.property('logger');
   });
 
-  it('should validate email address format', function() {
-    // Valid emails
-    expect(emailHandler.validateEmail('test@example.com')).to.be.true;
-    expect(emailHandler.validateEmail('user.name@domain.co.uk')).to.be.true;
-    
-    // Invalid emails
-    expect(emailHandler.validateEmail('invalid-email')).to.be.false;
-    expect(emailHandler.validateEmail('@example.com')).to.be.false;
-    expect(emailHandler.validateEmail('test@')).to.be.false;
-  });
-
   it('should validate email addresses properly', function() {
     const validEmails = [
       'test@example.com',

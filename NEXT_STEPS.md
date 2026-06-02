@@ -6,5 +6,5 @@ Set up the event handling system using this queue of tasks using the stages desc
 
 ## Phase 2, Step 2 tasks/improvements
 Update the stage of development of each task as you make progress.
-1. ✅ Move all email validation tests in the integration tests to the unit tests
+1. De-duplicate email validation tests in the unit tests - COMPLETED
 3. Ask questions about the next task

@@ -2,13 +2,14 @@
 
 This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 
-1. Read ./tools/edit-tool-usage-guide.md
-2. Read ./NEXT_STEPS.md to see what task/improvement is next in the queue
-3. Now and at any point, ask for any critical clarifications if needed
-4. Document the clarifications in ./NEXT_STEPS.md, commit, and ask if you should continue
-5. Follow the instructions in the "TDD testing" section for one task/improvement
-6. Update ./NEXT_STEPS.md to note the stage of your progress
-7. Ask what you should do next
+**Before anything else** read ./tools/edit-tool-usage-guide.md. Many LLMs struggle with the `edit` tool. We believe you can do this!
+
+1. Read ./NEXT_STEPS.md to see what task/improvement is next in the queue
+2. Now and at any point, ask for any critical clarifications if needed
+3. Document the clarifications in ./NEXT_STEPS.md, commit, and ask if you should continue
+4. Follow the instructions in the "TDD testing" section for one task/improvement
+5. Update ./NEXT_STEPS.md to note the stage of your progress
+6. Ask what you should do next
 
 ## TDD testing
 
