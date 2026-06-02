@@ -61,7 +61,7 @@ class CordMailBot {
       // TODO: Refactor token validation to be with the token creation
       // Check if token is provided
       if (!this.config.token || this.config.token === '') {
-        this.logger.error('No Discord token prdovided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
+        this.logger.error('No Discord token provided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
         return false;
       }
       
@@ -78,7 +78,6 @@ class CordMailBot {
         intents: this.config.intents,
       });
 
-      // TODO: Use our logger (Can't use our logger. `this.log` is undefined. Some kind of sanitization?)
       this.client.on('debug', console.debug);
       this.client.on('warn', console.warn);
       this.client.on('error', console.error);
