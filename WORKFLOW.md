@@ -2,6 +2,7 @@
 
 This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 
+1. Read ./tools/edit-tool-usage-guide.md
 1. Read ./NEXT_STEPS.md to see what task/improvement is next in the queue
 1. Now and at any point, ask for any critical clarifications if needed
 1. Document the clarifications in ./NEXT_STEPS.md, commit, and ask if you should continue
@@ -12,8 +13,6 @@ This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 ## TDD testing
 
 Avoid mocks. Use integration tests instead. Include tests for logging and validating error handling. Address edge cases.
-
-Check `/docs/TDD_FLOW.md` for proper TDD development flow.
 
 # Help with tools
 
