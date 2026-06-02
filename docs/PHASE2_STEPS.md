@@ -8,8 +8,8 @@ Avoid mocks during testing.
    - ✅Troubleshoot code that fails tests
 2. Configure email handler:
    - ✅ Set up IMAP/SMTP connections
-   - Write tests for email processing modules for incoming/outgoing messages
-   - Create email processing modules for incoming/outgoing 
+   - ✅ Write tests for email processing modules for incoming/outgoing messages
+   - ✅ Create email processing modules for incoming/outgoing 
    - Troubleshoot code that fails tests
    - Write tests for secure credential handling (without actual credentails)
    - Implement secure credential handling (without actual credentials)

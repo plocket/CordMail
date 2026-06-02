@@ -6,26 +6,6 @@ This guide documents best practices and usage patterns for the PI `edit` tool to
 
 The `edit` tool provides precise text replacement capabilities but requires careful formatting to work properly.
 
-## Important Notes
-
-When using the edit tool, pay special attention to:
-- Exact text matching (including whitespace and newlines)
-- Proper JSON escaping in multi-line strings
-- The tool is very strict about formatting and structure
-
-## Troubleshooting Common Issues
-
-### When the edit tool fails:
-1. First, verify that your `oldText` exactly matches what's in the file
-2. Try using simpler, single-line replacements before complex multi-line edits
-3. If edit fails, use the `write` tool as an alternative approach
-4. Consider breaking complex edits into smaller, sequential edits
-
-### JSON Formatting Tips:
-- When working with multi-line text, use proper escaping
-- Be careful with quotes and special characters in your text replacements
-- The tool requires exact JSON formatting without extra spaces or malformed structures
-
 ## Proper Usage Patterns
 
 ### 1. Simple Text Replacements
