@@ -14,3 +14,7 @@ This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 Avoid mocks. Use integration tests instead. Include tests for logging and validating error handling. Address edge cases.
 
 Check `/docs/TDD_FLOW.md` for proper TDD development flow.
+
+# Help with tools
+
+When you have trouble with the `edit` tool, read ./tools/edit-tool-usage-guide.md.
