@@ -22,7 +22,8 @@
   "license": "MIT",
   "dependencies": {
     "discord.js": "^14.0.0",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "nodemailer": "^6.9.10"
   },
   "devDependencies": {
     "chai": "^6.2.2",
