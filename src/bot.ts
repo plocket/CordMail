@@ -6,6 +6,7 @@ import { Client, GatewayIntentBits, Collection } from 'discord.js';
 import dotenv from 'dotenv';
 import { EventHandlers } from './eventHandlers';
 import { Logger } from './logger';
+import { EmailHandler } from './emailHandler';
 
 // Load environment variables
 dotenv.config();
@@ -16,6 +17,7 @@ class CordMailBot {
   config: any;
   eventHandlers: EventHandlers | null;
   logger: Logger;
+  emailHandler: EmailHandler | null;
 
   constructor() {
     this.client = null;
@@ -23,6 +25,7 @@ class CordMailBot {
     this.config = this.loadConfig();
     this.eventHandlers = null;
     this.logger = new Logger(this.config.logging.file);
+    this.emailHandler = null;
   }
 
   loadConfig() {
@@ -83,6 +86,14 @@ class CordMailBot {
       // Set up event handlers
       this.eventHandlers = new EventHandlers(this.client, this.config.logging.file);
       this.eventHandlers.setupEventHandlers();
+
+      // Initialize email handler
+      this.emailHandler = new EmailHandler(this.config.logging.file, this.config.email.smtp);
+      const emailInitResult = await this.emailHandler.initialize();
+      if (!emailInitResult) {
+        this.logger.error('Failed to initialize email handler');
+        return false;
+      }
 
       // Connect to Discord
       await this.client.login(this.config.token);
