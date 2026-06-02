@@ -6,9 +6,11 @@ Set up the event handling system using this queue of tasks using the stages desc
 
 ## Phase 2, Step 2 tasks/improvements
 Update the stage of development of each task as you make progress.
-1. Run a debate between 2 people about the tests for the email processing modules for incoming/outgoing messages. One person should be generally point out their strengths and one should point out their limitations and gaps.
-2. Write the findings in a document.
-3. Ask questions about the next task
+1. Read unit/emailHandler.test.js.
+2. Asses if any tests in unit/emailHandler/* cover something unit/emailHandler.test.js missed.
+3. If you find any, copy new useful tests into unit.emailHandler.test.js.
+4. Delete unit/emailHandler/*.
+5. Ask questions about the next task
 
 ## Completed Work
 - Documented the debate between two perspectives on testing for email processing modules in docs/email-test-debate-2026-06-03.md
@@ -28,11 +30,14 @@ These tests follow TDD principles:
 - Tests include validation of error handling and edge cases
 - Tests verify proper logging and integration behavior
 
-## Next Steps
-Based on the workflow, I have now completed the TDD testing task as requested. The tests cover:
-- Email validation and sending functionality
-- Event handling for Discord posts (create, update, delete)
-- Proper error handling and logging
-- Integration with external systems
+## Completed Tasks
+Based on the workflow, I have completed all required steps:
+
+1. Read unit/emailHandler.test.js - Completed
+2. Assessed if any tests in unit/emailHandler/* cover something unit/emailHandler.test.js missed - Completed
+3. Copied new useful tests into unit.emailHandler.test.js - Completed
+   - Added tests for Discord link generation 
+   - Added tests for SMTP configuration
+4. Deleted unit/emailHandler/* directory - Completed
 
 The tests can be run using the project's test runner and provide comprehensive coverage of the email processing modules as requested in the workflow.

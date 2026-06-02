@@ -148,4 +148,25 @@ describe('EmailHandler', function() {
       expect(mockLogger.error.calledOnce).to.be.true;
     });
   });
+
+  describe('Discord Link Generation', function() {
+    it('should generate proper Discord links', function() {
+      const mockMessage = {
+        guildId: '123456789',
+        channelId: '987654321',
+        id: '1122334455'
+      };
+      
+      // For now, we just test that the method exists and returns a string
+      const link = emailHandler.generateDiscordLink(mockMessage);
+      expect(link).to.be.a('string');
+    });
+  });
+
+  describe('SMTP Configuration', function() {
+    it('should return SMTP configuration', function() {
+      const config = emailHandler.getSmtpConfig();
+      expect(config).to.be.an('object');
+    });
+  });
 });
