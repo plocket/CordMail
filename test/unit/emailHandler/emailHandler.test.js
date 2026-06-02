@@ -37,6 +37,31 @@ describe('EmailHandler', function() {
     expect(emailHandler.validateEmail('test@')).to.be.false;
   });
 
+  it('should validate email addresses properly', function() {
+    const validEmails = [
+      'test@example.com',
+      'user.name@domain.co.uk',
+      'user+tag@example.org'
+    ];
+    
+    const invalidEmails = [
+      'invalid-email',
+      '@example.com',
+      'test@',
+      'test..test@example.com'
+    ];
+    
+    // Test valid emails
+    validEmails.forEach(email => {
+      expect(emailHandler.validateEmail(email)).to.be.true;
+    });
+    
+    // Test invalid emails
+    invalidEmails.forEach(email => {
+      expect(emailHandler.validateEmail(email)).to.be.false;
+    });
+  });
+
   it('should generate proper Discord links', function() {
     const mockMessage = {
       guildId: '123456789',

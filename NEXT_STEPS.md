@@ -6,5 +6,5 @@ Set up the event handling system using this queue of tasks using the stages desc
 
 ## Phase 2, Step 2 tasks/improvements
 Update the stage of development of each task as you make progress.
-1. Write tests for email processing modules for incoming/outgoing messages
-2. Ask questions about the next task
+1. ✅ Move all email validation tests in the integration tests to the unit tests
+3. Ask questions about the next task

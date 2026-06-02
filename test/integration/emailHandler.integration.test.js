@@ -35,31 +35,6 @@ describe('EmailHandler Integration Tests', function() {
     expect(config.auth).to.have.property('pass');
   });
 
-  it('should validate email addresses properly', function() {
-    const validEmails = [
-      'test@example.com',
-      'user.name@domain.co.uk',
-      'user+tag@example.org'
-    ];
-    
-    const invalidEmails = [
-      'invalid-email',
-      '@example.com',
-      'test@',
-      'test..test@example.com'
-    ];
-    
-    // Test valid emails
-    validEmails.forEach(email => {
-      expect(emailHandler.validateEmail(email)).to.be.true;
-    });
-    
-    // Test invalid emails
-    invalidEmails.forEach(email => {
-      expect(emailHandler.validateEmail(email)).to.be.false;
-    });
-  });
-
   it('should handle content formatting', function() {
     const mockMessage = {
       author: { username: 'TestUser' },
