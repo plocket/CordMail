@@ -2,8 +2,8 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 
 // Import the module to test
-const { EventHandlers } = require('../../src/eventHandlers');
-const { Logger } = require('../../src/logger');
+const { EventHandlers } = require('../../dist/eventHandlers');
+const { Logger } = require('../../dist/logger');
 
 describe('EventHandlers', function() {
   let eventHandlers;

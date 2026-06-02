@@ -3,7 +3,7 @@ const sinon = require('sinon');
 const fs = require('fs');
 
 // Import the module to test
-const { Logger } = require('../../src/logger');
+const { Logger } = require('../../dist/logger');
 
 describe('Logger', function() {
   let logger;

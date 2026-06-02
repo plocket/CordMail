@@ -3,8 +3,8 @@ const sinon = require('sinon');
 const fs = require('fs');
 
 // Import the module to test
-const { EmailHandler } = require('../../src/emailHandler');
-const { Logger } = require('../../src/logger');
+const { EmailHandler } = require('../../dist/emailHandler');
+const { Logger } = require('../../dist/logger');
 
 describe('EmailHandler', function() {
   let emailHandler;

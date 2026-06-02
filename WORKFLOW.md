@@ -2,7 +2,7 @@
 
 This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 
-1. **Before anything else** read ./tools/edit-tool-usage-guide.md. Many LLMs struggle with the `edit` tool. We believe you can do this!
+1. Get pumped!
 2. Read ./NEXT_STEPS.md to see what task/improvement is next in the queue
 3. Now and at any point, ask for any critical clarifications if needed
 4. Document the clarifications in ./NEXT_STEPS.md, commit, and ask if you should continue
