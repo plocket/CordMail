@@ -1,6 +1,6 @@
 # Next Steps - Phase 2, Step 2: Core infrastructure, email handler
 
-This document provides detailed substeps for implementing the Discord bot foundation as outlined in Phase 2, step 2, substep 3 of the phase steps.
+This document provides detailed substeps for implementing the Discord bot foundation at Phase 2, step 2, task 1.
 
 Set up the event handling system using this queue of tasks using the stages described in ./WORKFLOW.md.
 
