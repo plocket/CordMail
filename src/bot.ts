@@ -37,6 +37,18 @@ class CordMailBot {
       logging: {
         level: process.env.LOG_LEVEL || 'info',
         file: process.env.LOG_FILE || 'logs/bot.log'
+      },
+      email: {
+        smtp: {
+          host: process.env.SMTP_HOST || 'localhost',
+          port: process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587,
+          secure: process.env.SMTP_SECURE === 'true',
+          auth: {
+            user: process.env.SMTP_USER || '',
+            pass: process.env.SMTP_PASS || ''
+          }
+        },
+        sender: process.env.EMAIL_SENDER || ''
       }
     };
   }
