@@ -56,7 +56,8 @@ describe('EmailHandler', function() {
         'Test content'
       );
 
-      expect(result1).to.be.true;
+      expect(result1).to.have.property('messageId');
+      expect(result1.messageId).to.equal('test-message-id');
       expect(mockTransporter.sendMail.calledOnce).to.be.true;
     });
 
@@ -143,7 +144,6 @@ describe('EmailHandler', function() {
       // Try to initialize with invalid config
       const result5 = await handlerWithInvalidConfig.initialize();
       
-      // Should return false and log error
       expect(result5).to.be.false;
       expect(mockLogger.error.calledOnce).to.be.true;
     });
