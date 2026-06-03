@@ -146,7 +146,10 @@ export class EmailHandler {
     // Additional checks to ensure no consecutive dots
     const hasConsecutiveDots = /\.{2,}/.test(email);
     
-    return isValidFormat && !hasConsecutiveDots;
+    // Additional check: email should not start with a dot
+    const startsWithDot = /^\./.test(email);
+    
+    return isValidFormat && !hasConsecutiveDots && !startsWithDot;
   }
 
   /**
