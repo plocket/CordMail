@@ -10,5 +10,6 @@ Update the stage of development of each task as you make progress.
 1. ✅ Change validateEmail to return an object - whether the email was valid and, if something wasn't valid, the reasons it wasn't valid. It should collect all the things that are wrong with the address.
 2. ✅ Change the emailHandler unit tests to test the changed return value
 3. ✅ Run the tests to troubleshoot problems until the tests are passing.
-4. Follow instructions in ./tools/edit-tool-usage-guide.md to make the following file changes:
-5. Report back about results and ask questions about the next task
+4. ✅ Improved error messages to be more descriptive - changed "Invalid email format" to "Email must follow the format: user@domain.extension (e.g., user@example.com)"
+5. Follow instructions in ./tools/edit-tool-usage-guide.md to make the following file changes:
+6. Report back about results and ask questions about the next task

@@ -153,7 +153,7 @@ export class EmailHandler {
     const reasons: string[] = [];
     
     if (!isValidFormat) {
-      reasons.push('Invalid email format');
+      reasons.push('Email must follow the format: user@domain.extension (e.g., user@example.com)');
     }
     
     if (hasConsecutiveDots) {
