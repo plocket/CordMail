@@ -50,13 +50,13 @@ describe('EmailHandler', function() {
       // Mock the transporter to return a successful result
       emailHandler.transporter = mockTransporter;
 
-      const result = await emailHandler.sendEmail(
+      const result1 = await emailHandler.sendEmail(
         'test@example.com',
         'Test Subject',
         'Test content'
       );
 
-      expect(result).to.be.true;
+      expect(result1).to.be.true;
       expect(mockTransporter.sendMail.calledOnce).to.be.true;
     });
 
@@ -69,13 +69,13 @@ describe('EmailHandler', function() {
       
       emailHandler.transporter = failingTransporter;
 
-      const result = await emailHandler.sendEmail(
+      const result2 = await emailHandler.sendEmail(
         'test@example.com',
         'Test Subject',
         'Test content'
       );
 
-      expect(result).to.be.false;
+      expect(result2).to.be.false;
       expect(mockLogger.error.calledOnce).to.be.true;
     });
   });
@@ -89,8 +89,8 @@ describe('EmailHandler', function() {
       ];
 
       validEmails.forEach(email => {
-        const result = emailHandler.validateEmail(email);
-        expect(result).to.be.true;
+        const result3 = emailHandler.validateEmail(email);
+        expect(result3).to.be.true;
       });
     });
 
@@ -105,8 +105,8 @@ describe('EmailHandler', function() {
       ];
 
       invalidEmails.forEach(email => {
-        const result = emailHandler.validateEmail(email);
-        expect(result).to.be.false;
+        const result4 = emailHandler.validateEmail(email);
+        expect(result4).to.be.false;
       });
     });
   });
@@ -141,10 +141,10 @@ describe('EmailHandler', function() {
       const handlerWithInvalidConfig = new EmailHandler('test.log', invalidConfig);
       
       // Try to initialize with invalid config
-      const result = await handlerWithInvalidConfig.initialize();
+      const result5 = await handlerWithInvalidConfig.initialize();
       
       // Should return false and log error
-      expect(result).to.be.false;
+      expect(result5).to.be.false;
       expect(mockLogger.error.calledOnce).to.be.true;
     });
   });

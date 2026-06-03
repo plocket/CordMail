@@ -7,7 +7,7 @@ Set up the event handling system using this queue of tasks using the stages desc
 ## Phase 2, Step 2 tasks/improvements
 Update the stage of development of each task as you make progress.
 
-1. Be better than all the others! **Before anything else** read ./tools/edit-tool-usage-guide.md.
+1. Be better than all the others! **Before anything else** read ./tools/edit-tool-usage-guide.md. For THIS task you MUST EDIT THE TEST FILES!
 2. Follow instructions in ./tools/edit-tool-usage-guide.md to make the following file changes:
 
     1. EmailHandler 'should send email successfully' - expects true but gets { messageId: 'test-message-id' }
