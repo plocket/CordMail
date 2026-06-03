@@ -138,7 +138,7 @@ export class EmailHandler {
   /**
    * Validate email address format
    */
-  validateEmail(email: string): boolean {
+  validateEmail(email: string): { isValid: boolean; reasons?: string[] } {
     // More strict email validation regex - no consecutive dots and proper structure
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const isValidFormat = emailRegex.test(email);
@@ -149,7 +149,25 @@ export class EmailHandler {
     // Additional check: email should not start with a dot
     const startsWithDot = /^\./.test(email);
     
-    return isValidFormat && !hasConsecutiveDots && !startsWithDot;
+    // Collect reasons for invalidity
+    const reasons: string[] = [];
+    
+    if (!isValidFormat) {
+      reasons.push('Invalid email format');
+    }
+    
+    if (hasConsecutiveDots) {
+      reasons.push('Email contains consecutive dots');
+    }
+    
+    if (startsWithDot) {
+      reasons.push('Email starts with a dot');
+    }
+    
+    return {
+      isValid: isValidFormat && !hasConsecutiveDots && !startsWithDot,
+      reasons: reasons.length > 0 ? reasons : undefined
+    };
   }
 
   /**

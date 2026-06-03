@@ -91,7 +91,8 @@ describe('EmailHandler', function() {
 
       validEmails.forEach(email => {
         const result3 = emailHandler.validateEmail(email);
-        expect(result3).to.be.true;
+        expect(result3).to.be.an('object');
+        expect(result3.isValid).to.be.true;
       });
     });
 
@@ -107,7 +108,8 @@ describe('EmailHandler', function() {
 
       invalidEmails.forEach(email => {
         const result4 = emailHandler.validateEmail(email);
-        expect(result4).to.be.false;
+        expect(result4).to.be.an('object');
+        expect(result4.isValid).to.be.false;
       });
     });
   });
