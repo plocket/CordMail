@@ -146,8 +146,8 @@ describe('EmailHandler', function() {
       // Try to initialize with invalid config
       const result5 = await handlerWithInvalidConfig.initialize();
       
-      expect(result5).to.be.false;
-      expect(mockLogger.error.calledOnce).to.be.true;
+      expect(result5, 'Initializer should have returned false, but did not').to.be.false;
+      expect(mockLogger.error.calledOnce, 'Error log should have been called, but was not').to.be.true;
     });
   });
 
