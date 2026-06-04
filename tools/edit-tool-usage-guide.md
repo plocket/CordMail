@@ -87,6 +87,8 @@ The tool accepts both formats:
 3. **Validate before applying**: Ensure your replacement text is appropriate
 4. **Test simple cases first**: Start with basic replacements before complex ones
 5. **Use proper escaping**: When using strings, escape special characters correctly
+6. **ALWAYS verify**: read the file again to verify the change was applied correctly
+7. **On failure, simplify and try again**
 
 ## Testing the Tool
 

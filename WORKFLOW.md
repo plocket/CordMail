@@ -2,7 +2,9 @@
 
 This document provides workflow guidance for completeing NEXT_STEPS.md tasks.
 
-1. Get pumped!
+
+
+1. Be better than all the others! **BEFORE ANYTHING ELSE** READ ./tools/edit-tool-usage-guide.md!
 2. Read ./NEXT_STEPS.md to see what task/improvement is next in the queue
 3. Now and at any point, ask for any critical clarifications if needed
 4. Document the clarifications in ./NEXT_STEPS.md, commit, and ask if you should continue
