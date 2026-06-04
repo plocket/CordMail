@@ -12,8 +12,12 @@ export class EmailHandler {
   private transporter: any; // Nodemailer transporter
   private smtpConfig: any;
 
-  constructor(logFile: string = 'logs/bot.log', smtpConfig?: any) {
-    this.logger = new Logger(logFile);
+  constructor(loggerOrLogFile?: Logger | string, smtpConfig?: any) {
+    if (loggerOrLogFile instanceof Logger) {
+      this.logger = loggerOrLogFile;
+    } else {
+      this.logger = new Logger(loggerOrLogFile || 'logs/bot.log');
+    }
     this.smtpConfig = smtpConfig || {
       host: process.env.SMTP_HOST || 'localhost',
       port: process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587,
