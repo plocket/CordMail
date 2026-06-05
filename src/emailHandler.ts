@@ -6,11 +6,13 @@ import { Logger, LoggerInterface, isLoggerInterface } from './logger';
 import nodemailer from 'nodemailer';
 import fs from 'fs';
 import path from 'path';
+import { CredentialManager } from './credentialManager';
 
 export class EmailHandler {
   private logger: LoggerInterface;
   private transporter: any; // Nodemailer transporter
   private smtpConfig: any;
+  private credentialManager: CredentialManager;
 
   constructor(loggerOrLogFile: LoggerInterface | string, smtpConfig?: any)  {
     if (isLoggerInterface(loggerOrLogFile)) {
@@ -18,13 +20,18 @@ export class EmailHandler {
     } else {
       this.logger = new Logger(loggerOrLogFile || 'logs/bot.log');
     }
+    this.credentialManager = new CredentialManager(this.logger);
+    
+    // Use the credential manager to get configuration
+    const config = this.credentialManager.getConfig();
+    
     this.smtpConfig = smtpConfig || {
-      host: process.env.SMTP_HOST || 'localhost',
-      port: process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587,
-      secure: process.env.SMTP_SECURE === 'true',
+      host: config.smtpHost,
+      port: config.smtpPort,
+      secure: config.smtpSecure,
       auth: {
-        user: process.env.SMTP_USER || '',
-        pass: process.env.SMTP_PASS || ''
+        user: config.smtpUser,
+        pass: config.smtpPass
       }
     };
   }

@@ -7,6 +7,7 @@ import dotenv from 'dotenv';
 import { EventHandlers } from './eventHandlers';
 import { Logger } from './logger';
 import { EmailHandler } from './emailHandler';
+import { CredentialManager } from './credentialManager';
 
 // Load environment variables
 dotenv.config();
@@ -14,68 +15,44 @@ dotenv.config();
 class CordMailBot {
   client: Client | null;
   commands: Collection<string, unknown>;
-  config: any;
   eventHandlers: EventHandlers | null;
   logger: Logger;
   emailHandler: EmailHandler | null;
+  credentialManager: CredentialManager;
 
   constructor() {
     this.client = null;
     this.commands = new Collection();
-    this.config = this.loadConfig();
     this.eventHandlers = null;
-    this.logger = new Logger(this.config.logging.file);
+    this.logger = null;
     this.emailHandler = null;
-  }
-
-  loadConfig() {
-    // Load configuration from environment variables or defaults
-    return {
-      token: process.env.DISCORD_TOKEN || '',
-      intents: [
-        GatewayIntentBits.GuildMessages,
-        GatewayIntentBits.MessageContent,
-        GatewayIntentBits.Guilds
-      ],
-      logging: {
-        level: process.env.LOG_LEVEL || 'info',
-        file: process.env.LOG_FILE || 'logs/bot.log'
-      },
-      email: {
-        smtp: {
-          host: process.env.SMTP_HOST || 'localhost',
-          port: process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587,
-          secure: process.env.SMTP_SECURE === 'true',
-          auth: {
-            user: process.env.SMTP_USER || '',
-            pass: process.env.SMTP_PASS || ''
-          }
-        },
-        sender: process.env.EMAIL_SENDER || ''
-      }
-    };
+    this.credentialManager = new CredentialManager(new Logger('logs/bot.log'));
   }
 
   async initialize() {
     try {
-      // TODO: Refactor token validation to be with the token creation
-      // Check if token is provided
-      if (!this.config.token || this.config.token === '') {
+      const config = this.credentialManager.getConfig();
+      
+      // Validate the token format (basic check)
+      if (!config.discordToken || config.discordToken === '') {
         this.logger.error('No Discord token provided in .env file. Please set DISCORD_TOKEN with a valid bot token.');
         return false;
       }
       
-      // Validate the token format (basic check)
-      const tokenParts = this.config.token.split('.');
+      const tokenParts = config.discordToken.split('.');
       if (tokenParts.length !== 3) {
         this.logger.error('Invalid Discord token format. The token should have three parts separated by dots.');
-        this.logger.error('Current token length (check requirements):', this.config.token.length);
+        this.logger.error('Current token length (check requirements):', config.discordToken.length);
         return false;
       }
       
       // Create Discord client with required intents
       this.client = new Client({
-        intents: this.config.intents,
+        intents: [
+          GatewayIntentBits.GuildMessages,
+          GatewayIntentBits.MessageContent,
+          GatewayIntentBits.Guilds
+        ],
       });
 
       this.client.on('debug', console.debug);
@@ -83,11 +60,20 @@ class CordMailBot {
       this.client.on('error', console.error);
 
       // Set up event handlers
-      this.eventHandlers = new EventHandlers(this.client, this.config.logging.file);
+      this.eventHandlers = new EventHandlers(this.client, config.logFile);
       this.eventHandlers.setupEventHandlers();
 
       // Initialize email handler
-      this.emailHandler = new EmailHandler(this.config.logging.file, this.config.email.smtp);
+      this.emailHandler = new EmailHandler(config.logFile, {
+        host: config.smtpHost,
+        port: config.smtpPort,
+        secure: config.smtpSecure,
+        auth: {
+          user: config.smtpUser,
+          pass: config.smtpPass
+        }
+      });
+      
       const emailInitResult = await this.emailHandler.initialize();
       if (!emailInitResult) {
         this.logger.error('Failed to initialize email handler');
@@ -95,7 +81,7 @@ class CordMailBot {
       }
 
       // Connect to Discord
-      await this.client.login(this.config.token);
+      await this.client.login(config.discordToken);
       
       return true;
     } catch (error) {
