@@ -5,7 +5,26 @@
 import fs from 'fs';
 import path from 'path';
 
-export class Logger {
+export interface LoggerInterface {
+  info: Function,
+  error: Function,
+  debug: Function,
+  warn: Function,
+  log: Function,
+}
+
+export function isLoggerInterface(thing: any): thing is LoggerInterface {
+  return (
+       thing.info && typeof(thing.info) === 'function'
+    && thing.error && typeof(thing.error) === 'function'
+    && thing.debug && typeof(thing.debug) === 'function'
+    && thing.warn && typeof(thing.warn) === 'function'
+    && thing.log && typeof(thing.log) === 'function'
+    // .logFile is private
+  )
+}
+
+export class Logger implements LoggerInterface {
   private logFile: string;
 
   /*

@@ -2,18 +2,18 @@
  * Email handler for CordMail bot - handles SMTP connections and email processing
  */
 
-import { Logger } from './logger';
+import { Logger, LoggerInterface, isLoggerInterface } from './logger';
 import nodemailer from 'nodemailer';
 import fs from 'fs';
 import path from 'path';
 
 export class EmailHandler {
-  private logger: Logger;
+  private logger: LoggerInterface;
   private transporter: any; // Nodemailer transporter
   private smtpConfig: any;
 
-  constructor(loggerOrLogFile?: Logger | string, smtpConfig?: any) {
-    if (loggerOrLogFile instanceof Logger) {
+  constructor(loggerOrLogFile: LoggerInterface | string, smtpConfig?: any)  {
+    if (isLoggerInterface(loggerOrLogFile)) {
       this.logger = loggerOrLogFile;
     } else {
       this.logger = new Logger(loggerOrLogFile || 'logs/bot.log');

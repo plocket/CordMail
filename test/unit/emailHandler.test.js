@@ -12,25 +12,22 @@ describe('EmailHandler', function() {
   let mockTransporter;
 
   beforeEach(function() {
-    // Create a mock logger
     mockLogger = {
       info: sinon.stub(),
       error: sinon.stub(),
       debug: sinon.stub(),
-      warn: sinon.stub()
+      warn: sinon.stub(),
+      log: sinon.stub(),
+      logFile: 'test.log'
     };
 
-    // Create a mock transporter
     mockTransporter = {
       verify: sinon.stub().resolves(true),
       sendMail: sinon.stub().resolves({ messageId: 'test-message-id' })
     };
 
     // Create email handler instance with mocked dependencies
-    emailHandler = new EmailHandler('test.log');
-    
-    // Replace the logger and transporter with mocks
-    emailHandler.logger = mockLogger;
+    emailHandler = new EmailHandler(mockLogger);
   });
 
   describe('Initialization', function() {
@@ -141,7 +138,7 @@ describe('EmailHandler', function() {
       };
 
       // Create a new instance with invalid config
-      const handlerWithInvalidConfig = new EmailHandler('test.log', invalidConfig);
+      const handlerWithInvalidConfig = new EmailHandler(mockLogger, invalidConfig);
       
       // Try to initialize with invalid config
       const result5 = await handlerWithInvalidConfig.initialize();
