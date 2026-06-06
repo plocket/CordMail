@@ -3,23 +3,29 @@ const sinon = require('sinon');
 const fs = require('fs');
 
 // Import the module to test
+const { Config } = require('../../dist/Config');
+const { CredentialManager } = require('../../dist/credentialManager');
 const { EmailHandler } = require('../../dist/emailHandler');
-const { Logger } = require('../../dist/logger');
 
 describe('EmailHandler', function() {
-  let emailHandler;
+  let config;
+  let credentials;
   let mockLogger;
+  let emailHandler;
   let mockTransporter;
 
   beforeEach(function() {
+    config = new Config();
     mockLogger = {
       info: sinon.stub(),
       error: sinon.stub(),
       debug: sinon.stub(),
       warn: sinon.stub(),
       log: sinon.stub(),
-      logFile: 'test.log'
+      logFile: config.logFile
     };
+    credentials = new CredentialManager(mockLogger, config.environment)
+      .getCredentials();
 
     mockTransporter = {
       verify: sinon.stub().resolves(true),
@@ -27,7 +33,7 @@ describe('EmailHandler', function() {
     };
 
     // Create email handler instance with mocked dependencies
-    emailHandler = new EmailHandler(mockLogger);
+    emailHandler = new EmailHandler(mockLogger, credentials);
   });
 
   describe('Initialization', function() {

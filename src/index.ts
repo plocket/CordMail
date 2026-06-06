@@ -2,14 +2,18 @@
  * CordMail - Bridge between Discord and email threads
  */
 
+import { Config } from './Config';
+import { Logger } from './logger';
+import { CredentialManager } from './credentialManager';
 import CordMailBot from './bot';
-import dotenv from 'dotenv';
-
-// Load environment variables
-dotenv.config();
 
 async function main() {
-  const bot = new CordMailBot();
+
+  const config = new Config();
+  const logger = new Logger(config.logFile);
+  const credentialManager = new CredentialManager(logger, config.environment);
+  const credentials = credentialManager.getCredentials();
+  const bot = new CordMailBot(logger, credentials);
   
   // Initialize and use the logger
   bot.logger.info('Starting CordMail bot...');
@@ -36,4 +40,7 @@ process.on('uncaughtException', error => {
 });
 
 // Start the bot
-main().catch(console.error);
+main().catch(function (error: Error) {
+  console.error(error);
+  process.exit(1);
+});

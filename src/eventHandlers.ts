@@ -3,15 +3,15 @@
  */
 
 import { Client } from 'discord.js';
-import { Logger } from './logger';
+import { LoggerInterface } from './logger';
 
 export class EventHandlers {
   private client: Client;
-  private logger: Logger;
+  private logger: LoggerInterface;
 
-  constructor(client: Client, logFile: string = 'logs/bot.log') {
+  constructor(logger: LoggerInterface, client: Client) {
     this.client = client;
-    this.logger = new Logger(logFile);
+    this.logger = logger;
   }
 
   setupEventHandlers() {

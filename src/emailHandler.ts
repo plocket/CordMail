@@ -2,36 +2,37 @@
  * Email handler for CordMail bot - handles SMTP connections and email processing
  */
 
-import { Logger, LoggerInterface, isLoggerInterface } from './logger';
+import { LoggerInterface } from './logger';
 import nodemailer from 'nodemailer';
-import fs from 'fs';
-import path from 'path';
-import { CredentialManager } from './credentialManager';
+import { CredentialInterface } from './credentialManager';
+
+interface smtpConfigInterface {
+  host: string;
+  port: number;
+  secure: boolean;
+  auth: {
+    user: string;
+    pass: string;
+  };
+}
 
 export class EmailHandler {
   private logger: LoggerInterface;
   private transporter: any; // Nodemailer transporter
-  private smtpConfig: any;
-  private credentialManager: CredentialManager;
+  private smtpConfig: smtpConfigInterface;
+  private credentials: CredentialInterface;
 
-  constructor(loggerOrLogFile: LoggerInterface | string, smtpConfig?: any)  {
-    if (isLoggerInterface(loggerOrLogFile)) {
-      this.logger = loggerOrLogFile;
-    } else {
-      this.logger = new Logger(loggerOrLogFile || 'logs/bot.log');
-    }
-    this.credentialManager = new CredentialManager(this.logger);
+  constructor(logger: LoggerInterface, credentials: CredentialInterface)  {
+    this.logger = logger;
+    this.credentials = credentials;
     
-    // Use the credential manager to get configuration
-    const config = this.credentialManager.getConfig();
-    
-    this.smtpConfig = smtpConfig || {
-      host: config.smtpHost,
-      port: config.smtpPort,
-      secure: config.smtpSecure,
+    this.smtpConfig = {
+      host: credentials.smtpHost,
+      port: credentials.smtpPort,
+      secure: credentials.smtpSecure,
       auth: {
-        user: config.smtpUser,
-        pass: config.smtpPass
+        user: credentials.smtpUser,
+        pass: credentials.smtpPass
       }
     };
   }
@@ -42,12 +43,6 @@ export class EmailHandler {
   async initialize() {
     try {
       this.logger.info('Initializing SMTP transporter...');
-      
-      // Validate SMTP configuration
-      if (!this.smtpConfig.host) {
-        this.logger.error('SMTP host is required');
-        return false;
-      }
       
       // Create transporter
       this.transporter = nodemailer.createTransport(this.smtpConfig);
@@ -78,7 +73,7 @@ export class EmailHandler {
       }
 
       const mailOptions = {
-        from: process.env.EMAIL_SENDER || 'integrations@hampshirenext.org',
+        from: this.credentials.emailSender,
         to,
         subject,
         text: content,

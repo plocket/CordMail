@@ -1,16 +1,32 @@
 const { expect } = require('chai');
 const fs = require('fs');
+const sinon = require('sinon');
 
 // Import the module to test - use the built version since that's what gets executed
-const emailHandlerModule = require('../../dist/emailHandler');
-const EmailHandler = emailHandlerModule.EmailHandler;
+const { Config } = require('../../dist/Config');
+const { CredentialManager } = require('../../dist/credentialManager');
+const { EmailHandler } = require('../../dist/emailHandler');
 
 describe('EmailHandler Integration Tests', function() {
+  let config;
+  let credentials;
+  let mockLogger;
   let emailHandler;
   
   beforeEach(function() {
-    // Create a fresh instance for each test
-    emailHandler = new EmailHandler('logs/test.log');
+    // Create fresh instances for each test
+    config = new Config();
+    mockLogger = {
+      info: sinon.stub(),
+      error: sinon.stub(),
+      debug: sinon.stub(),
+      warn: sinon.stub(),
+      log: sinon.stub(),
+      logFile: config.logFile
+    };
+    credentials = new CredentialManager(mockLogger, config.environment)
+      .getCredentials();
+    emailHandler = new EmailHandler(mockLogger, credentials);
   });
 
   it('should create EmailHandler instance successfully', function() {

@@ -2,36 +2,32 @@
  * Discord bot initialization and core functionality
  */
 
+import { Logger, LoggerInterface } from './logger';
+import { CredentialInterface } from './credentialManager';
 import { Client, GatewayIntentBits, Collection } from 'discord.js';
-import dotenv from 'dotenv';
 import { EventHandlers } from './eventHandlers';
-import { Logger } from './logger';
 import { EmailHandler } from './emailHandler';
-import { CredentialManager } from './credentialManager';
-
-// Load environment variables
-dotenv.config();
 
 class CordMailBot {
+  logger: LoggerInterface;
   client: Client | null;
   commands: Collection<string, unknown>;
   eventHandlers: EventHandlers | null;
-  logger: Logger;
   emailHandler: EmailHandler | null;
-  credentialManager: CredentialManager;
+  credentials: CredentialInterface;
 
-  constructor() {
+  constructor(logger: Logger, credentials: CredentialInterface) {
+    this.logger = logger;
+    this.credentials = credentials;
     this.client = null;
     this.commands = new Collection();
     this.eventHandlers = null;
-    this.logger = null;
     this.emailHandler = null;
-    this.credentialManager = new CredentialManager(new Logger('logs/bot.log'));
   }
 
   async initialize() {
     try {
-      const config = this.credentialManager.getConfig();
+      const config = this.credentials;
       
       // Validate the token format (basic check)
       if (!config.discordToken || config.discordToken === '') {
@@ -60,19 +56,11 @@ class CordMailBot {
       this.client.on('error', console.error);
 
       // Set up event handlers
-      this.eventHandlers = new EventHandlers(this.client, config.logFile);
+      this.eventHandlers = new EventHandlers(this.logger, this.client);
       this.eventHandlers.setupEventHandlers();
 
       // Initialize email handler
-      this.emailHandler = new EmailHandler(config.logFile, {
-        host: config.smtpHost,
-        port: config.smtpPort,
-        secure: config.smtpSecure,
-        auth: {
-          user: config.smtpUser,
-          pass: config.smtpPass
-        }
-      });
+      this.emailHandler = new EmailHandler(this.logger, this.credentials);
       
       const emailInitResult = await this.emailHandler.initialize();
       if (!emailInitResult) {

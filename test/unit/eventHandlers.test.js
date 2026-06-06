@@ -2,8 +2,8 @@ const { expect } = require('chai');
 const sinon = require('sinon');
 
 // Import the module to test
+const { Config } = require('../../dist/Config');
 const { EventHandlers } = require('../../dist/eventHandlers');
-const { Logger } = require('../../dist/logger');
 
 describe('EventHandlers', function() {
   let eventHandlers;
@@ -12,11 +12,14 @@ describe('EventHandlers', function() {
 
   beforeEach(function() {
     // Create a mock logger
+    let config = new Config();
     mockLogger = {
       info: sinon.stub(),
       error: sinon.stub(),
       debug: sinon.stub(),
-      warn: sinon.stub()
+      warn: sinon.stub(),
+      log: sinon.stub(),
+      logFile: config.logFile
     };
 
     // Create a mock client
@@ -26,16 +29,13 @@ describe('EventHandlers', function() {
     };
 
     // Create event handlers instance with mocked dependencies
-    eventHandlers = new EventHandlers(mockClient);
-    
-    // Replace the logger with mock
-    eventHandlers.logger = mockLogger;
+    eventHandlers = new EventHandlers(mockLogger, mockClient);
   });
 
   describe('Initialization and Setup', function() {
     it('should initialize with proper client reference', function() {
-      expect(eventHandlers).to.be.an.instanceOf(EventHandlers);
-      expect(eventHandlers.client).to.equal(mockClient);
+      expect(eventHandlers, 'Not an instance of EventHandler').to.be.an.instanceOf(EventHandlers);
+      expect(eventHandlers.client, 'eventHandlers.client is not assigned correctly to mockClient').to.equal(mockClient);
     });
 
     it('should set up event handlers correctly', function() {
