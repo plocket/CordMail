@@ -12,5 +12,5 @@ Avoid mocks during testing.
    - ✅ Create email processing modules for incoming/outgoing 
    - ✅ Troubleshoot code that fails tests
    - ✅ Write tests for secure credential handling (without actual credentails) 
-   - Implement secure credential handling (without actual credentials)
+   - Implement secure credential handling with real credentials
    - Troubleshoot code that fails tests

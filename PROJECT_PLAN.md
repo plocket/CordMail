@@ -36,7 +36,7 @@ This document is a high-level overview. For a development workflow, check ./WORK
 |---|---|
 |Post|Plain‑text of email message.|
 |Images|Inline in post.|
-|Metadata|Author name, timestamp|
+|Metadata|Author name, timestamp, message id if available|
 |Attachments|Allowed extensions: `png, jpg, jpeg, pdf, txt, docx, csv, xls`.|
 ||If a file is not allowed, append: “This post excluded some attachments because their filetime was not accepted. The excluded attachments were named…”.|
 ||If total size > 2 MB, send body only, append: “This post excluded all attachments because in total the were more than 2 MB in size. The excluded attachments were named…”.|
