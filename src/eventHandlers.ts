@@ -62,6 +62,7 @@ export class EventHandlers {
       this.logger.info(`Post created in ${post.channel?.name || 'Unknown Channel'}`);
       
       // Check if post contains email trigger pattern
+      // This is where we'd use an abstracted regex to share with the email handler
       const emailTriggerRegex = /\+\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g;
       const matches = post.content.match(emailTriggerRegex);
       
