@@ -37,7 +37,13 @@ You also **must** set the following environment variables:
 
 ```bash
 SMTP_HOST=your_dev_smtp_host # example: https://chocobo.mxrouting.net
-EMAIL_SENDER=integrations@hampshirenext.org
+EMAIL_SENDER=integrations@example.com
+```
+
+Production environments have one more required variable, the email address that will get any error messages:
+
+```bash
+ERRORS_EMAIL=admin@example.com
 ```
 
 ## Optional environment configurations
